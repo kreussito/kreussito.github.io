@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datei ansehen</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101f42">
+<link rel="stylesheet" href="technik/katex/katex.min.css">
+<style>
+@font-face{font-family:"Alegreya";src:url(schrift/alegreya.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(schrift/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(schrift/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--nacht:#101f42;--tinte:#1b2a4a;--dunst:#5a6684;--morgen:#f6d7ac;--blatt:#f3f5fa;--linie:#cfd6e4}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.125rem/1.55 "Alegreya Sans",system-ui,sans-serif;color:var(--tinte);background:var(--blatt)}
+header{position:sticky;top:0;z-index:5;background:var(--nacht);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.5rem;padding:.6rem clamp(1rem,4vw,2.5rem)}
+header h1{order:2;flex:1;min-width:0;font:500 1.35rem/1.25 "Alegreya",Georgia,serif;overflow-wrap:anywhere}
+header a{color:#fff;display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;text-underline-offset:.2em;text-decoration-thickness:1px}
+header a:hover{color:var(--morgen)}
+#zurueck{order:1} #laden{order:3;font-weight:700}
+header svg{width:1.25rem;height:1.25rem;flex:none}
+a:focus-visible{outline:3px solid var(--morgen);outline-offset:3px;border-radius:2px}
+main a:focus-visible{outline-color:var(--tinte)}
+@media (max-width:40rem){header h1{order:3;flex-basis:100%;padding-bottom:.3rem}#laden{order:2;margin-left:auto}}
+
+main{max-width:60rem;margin:0 auto;padding:clamp(1rem,3vw,2rem) clamp(.75rem,3vw,2rem) 4rem}
+#hinweis{padding:1rem 0}
+#hinweis:empty{display:none}
+
+/* PDF */
+.blatt{position:relative;background:#fff;margin:0 auto 1rem;border:1px solid var(--linie);overflow:hidden}
+.blatt canvas{display:block;width:100%;height:100%}
+.textLayer{position:absolute;inset:0;overflow:clip;line-height:1;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));--min-font-size-inv:calc(1/var(--min-font-size))}
+.textLayer span,.textLayer br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}
+.textLayer>:not(.markedContent),.textLayer .markedContent span:not(.markedContent){--font-height:0;font-size:calc(var(--text-scale-factor)*var(--font-height));--scale-x:1;--rotate:0deg;transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv))}
+.textLayer .markedContent{display:contents}
+.textLayer ::selection{background:rgb(246 190 110 / .45)}
+
+/* Code */
+pre{font:400 .95rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;tab-size:4}
+.code{background:#fff;border:1px solid var(--linie);padding:1rem 1.1rem}
+.hljs-keyword,.hljs-literal{color:#7a3b8f}
+.hljs-string,.hljs-regexp{color:#2f6b3c}
+.hljs-comment,.hljs-quote{color:#667089}
+.hljs-number{color:#9a4a12}
+.hljs-title,.hljs-built_in{color:#1f5a9c}
+.hljs-meta{color:#8a5a00}
+
+/* Notebook */
+.zelle{margin:0 0 1.25rem}
+.ausgabe{padding:.75rem 1.1rem 0;overflow-x:auto}
+.ausgabe img{max-width:100%;height:auto;background:#fff}
+.fehler{color:#9b2226}
+.text{max-width:44rem;overflow-wrap:break-word}
+.text>*+*{margin-top:.75rem}
+.text h1,.text h2,.text h3,.text h4{font-family:"Alegreya",Georgia,serif;font-weight:600;line-height:1.25}
+.text h1{font-size:2rem}.text h2{font-size:1.6rem}.text h3{font-size:1.3rem}
+.text img{max-width:100%;height:auto}
+.text :not(pre)>code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:#e4e9f3;padding:.1em .3em}
+.text blockquote{border-left:3px solid var(--linie);padding-left:1rem}
+.text a{color:#1f5a9c}
+table{border-collapse:collapse;font-size:1rem}
+th,td{border:1px solid var(--linie);padding:.3rem .6rem;text-align:left}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+</style>
+</head>
+<body>
+<header>
+  <a id="zurueck" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</a>
+  <h1 id="titel">Datei ansehen</h1>
+  <a id="laden" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Herunterladen</a>
+</header>
+<main><p id="hinweis" role="status">Datei wird geöffnet …</p><div id="inhalt"></div></main>
+
+<script type="module">
+/* Zeigt eine Datei an, ohne sie herunterzuladen. Hier muss nichts geändert
+   werden. Aufruf: ansehen.html?datei=mathe/logik/beispiel.pdf
+   Alles läuft im Browser, es werden keine fremden Dienste geladen. */
+
+const inhalt = document.getElementById("inhalt"), hinweis = document.getElementById("hinweis");
+const basis = new URL("./", location.href);
+const pfad = new URLSearchParams(location.search).get("datei") || "";
+const teile = pfad.split("/"), datei = teile[teile.length - 1];
+const endung = datei.split(".").pop().toLowerCase();
+const neu = (art, klasse, text) => { const e = document.createElement(art); if (klasse) e.className = klasse; if (text != null) e.textContent = text; return e; };
+
+let faerber;
+const ARTEN = { pdf: zeigePdf, py: zeigePython, ipynb: zeigeNotebook };
+
+/* Nur Dateien aus den eigenen Ordnern, keine fremden Adressen */
+const erlaubt = teile.length > 1 && teile.every(t => t && t !== "." && t !== ".." && !/[\\:]/.test(t)) && Object.hasOwn(ARTEN, endung);
+
+if (!erlaubt) hinweis.textContent = "Diese Datei kann hier nicht angezeigt werden.";
+else {
+  const url = new URL(teile.map(encodeURIComponent).join("/"), basis);
+  const titel = datei.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
+  document.title = document.getElementById("titel").textContent = titel.charAt(0).toUpperCase() + titel.slice(1);
+  document.getElementById("zurueck").href = "./#" + teile.slice(0, -1).map(encodeURIComponent).join("/");
+  const l = document.getElementById("laden"); l.href = url; l.download = datei; l.hidden = false;
+  try {
+    const antwort = await fetch(url);
+    if (antwort.status === 404) throw new Error("fehlt");
+    if (!antwort.ok) throw new Error(antwort.status);
+    await ARTEN[endung](antwort);
+    hinweis.textContent = "";
+  } catch (f) {
+    console.warn(f);
+    inhalt.replaceChildren();
+    hinweis.textContent = f.message === "fehlt"
+      ? "Diese Datei gibt es nicht mehr. Über „Zurück“ siehst du die aktuelle Liste."
+      : "Die Vorschau klappt bei dieser Datei nicht. Du kannst sie oben herunterladen.";
+  }
+}
+
+/* ---------- PDF ---------- */
+async function zeigePdf(antwort) {
+  const pdfjs = await import("./technik/pdf/pdf.min.mjs"), ort = new URL("technik/pdf/", basis).href;
+  pdfjs.GlobalWorkerOptions.workerSrc = ort + "pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({ data: await antwort.arrayBuffer(), cMapUrl: ort + "cmaps/", cMapPacked: true,
+    standardFontDataUrl: ort + "standard_fonts/", wasmUrl: ort + "wasm/", isEvalSupported: false }).promise;
+  const erste = (await doc.getPage(1)).getViewport({ scale: 1 });
+  const blaetter = [];
+  /* Nur Seiten in der Nähe zeichnen, damit auch lange PDFs am Handy laufen */
+  const waechter = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? zeichnen(e.target) : leeren(e.target)), { rootMargin: "1200px 0px" });
+  for (let i = 1; i <= doc.numPages; i++) {
+    const b = neu("div", "blatt");
+    b.seite = i; b.style.aspectRatio = `${erste.width} / ${erste.height}`;
+    b.setAttribute("role", "group"); b.setAttribute("aria-label", `Seite ${i} von ${doc.numPages}`);
+    blaetter.push(b); inhalt.append(b); waechter.observe(b);
+  }
+  function leeren(b) { b.lauf = (b.lauf || 0) + 1; b.auftrag?.cancel(); const c = b.querySelector("canvas"); if (c) c.width = c.height = 0; b.replaceChildren(); b.fertig = false; }
+  async function zeichnen(b) {
+    if (b.fertig) return; b.fertig = true; const lauf = b.lauf = (b.lauf || 0) + 1;
+    try {
+      const s = await doc.getPage(b.seite); if (b.lauf !== lauf) return;
+      const roh = s.getViewport({ scale: 1 }); b.style.aspectRatio = `${roh.width} / ${roh.height}`;
+      const masstab = b.clientWidth / roh.width, dichte = Math.min(2200 / b.clientWidth, Math.max(2, devicePixelRatio || 1));
+      const v = s.getViewport({ scale: masstab * dichte }), c = neu("canvas");
+      c.width = Math.round(v.width); c.height = Math.round(v.height);
+      b.replaceChildren(c);
+      b.auftrag = s.render({ canvasContext: c.getContext("2d"), canvas: c, viewport: v });
+      await b.auftrag.promise; if (b.lauf !== lauf) return;
+      const t = neu("div", "textLayer"); b.style.setProperty("--total-scale-factor", masstab); b.style.setProperty("--scale-factor", masstab);
+      b.append(t);
+      await new pdfjs.TextLayer({ textContentSource: s.streamTextContent(), container: t, viewport: s.getViewport({ scale: masstab }) }).render();
+    } catch (f) { if (f?.name !== "RenderingCancelledException") console.warn(f); }
+  }
+  let breite = innerWidth, warten;
+  addEventListener("resize", () => { if (innerWidth === breite) return; breite = innerWidth; clearTimeout(warten);
+    warten = setTimeout(() => blaetter.forEach(b => { if (b.fertig) { leeren(b); zeichnen(b); } }), 200); });
+}
+
+/* ---------- Python ---------- */
+async function codeBlock(text) {
+  faerber ||= Promise.all([import("./technik/code/core.min.js"), import("./technik/code/python.min.js")])
+    .then(([h, p]) => { h.default.registerLanguage("python", p.default); return h.default; });
+  const pre = neu("pre", "code"), code = neu("code");
+  code.innerHTML = (await faerber).highlight(text, { language: "python" }).value;
+  pre.tabIndex = 0; pre.append(code); return pre;
+}
+async function zeigePython(antwort) { inhalt.append(await codeBlock((await antwort.text()).replace(/\r\n/g, "\n"))); }
+
+/* ---------- Notebook ---------- */
+async function zeigeNotebook(antwort) {
+  const [{ default: katex }, { marked }, { default: sauber }] = await Promise.all([
+    import("./technik/katex/katex.mjs"), import("./technik/text/marked.esm.js"), import("./technik/text/purify.es.mjs")]);
+  const nb = JSON.parse(await antwort.text());
+  const zusammen = q => Array.isArray(q) ? q.join("") : q || "";
+  const formel = (t, gross) => katex.renderToString(t, { displayMode: gross, throwOnError: false });
+  const putzen = h => sauber.sanitize(h, { FORBID_TAGS: ["style", "form", "input", "button", "iframe"], FORBID_ATTR: ["id", "class"] });
+
+  /* Formeln vor Markdown schützen, danach einsetzen */
+  function markdown(text, anhaenge = {}) {
+    const formeln = [], merken = (t, g) => `\uE000${formeln.push(formel(t, g)) - 1}\uE001`;
+    const muster = /(^(`{3,}|~{3,})[\s\S]*?^\2[ \t]*$|`+[^`]+`+)|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|(\\begin\{([a-z]+\*?)\}[\s\S]+?\\end\{\6\})|\\\(([\s\S]+?)\\\)|(?<![\\$])\$(?![\s$])((?:\\.|[^$\\])*?[^\s\\]|(?:\\.|[^$\\])*?\\.)\$(?!\d)/gm;
+    text = text.replace(muster, (ganz, code, _z, d1, d2, umgebung, _n, i1, i2) =>
+      code ? ganz : d1 ?? d2 ?? umgebung ? merken(d1 ?? d2 ?? umgebung, true) : merken(i1 ?? i2, false));
+    const d = neu("div", "text");
+    d.innerHTML = putzen(marked.parse(text)
+      .replace(/(src=")attachment:([^"]+)"/g, (g, a, n) => {
+        const bild = anhaenge[decodeURIComponent(n)], typ = bild && Object.keys(bild)[0];
+        return typ ? `${a}data:${typ};base64,${zusammen(bild[typ]).replace(/\s/g, "")}"` : g; }))
+      .replace(/\uE000(\d+)\uE001/g, (_, n) => formeln[n]);
+    return d;
+  }
+  function ausgabe(a) {
+    const d = neu("div", "ausgabe");
+    if (a.output_type === "stream") d.append(neu("pre", a.name === "stderr" ? "fehler" : "", zusammen(a.text)));
+    else if (a.output_type === "error") d.append(neu("pre", "fehler", (a.traceback || [a.ename + ": " + a.evalue]).join("\n").replace(/\x1b\[[0-9;]*m/g, "")));
+    else {
+      const x = a.data || {}, bild = ["image/png", "image/jpeg", "image/gif"].find(t => x[t]);
+      if (bild || x["image/svg+xml"]) {
+        const i = neu("img"); i.alt = "Ausgabe der Zelle";
+        i.src = bild ? `data:${bild};base64,${zusammen(x[bild]).replace(/\s/g, "")}` : "data:image/svg+xml," + encodeURIComponent(zusammen(x["image/svg+xml"]));
+        d.append(i);
+      } else if (x["text/latex"]) d.innerHTML = formel(zusammen(x["text/latex"]).trim().replace(/^\$+|\$+$/g, "").replace(/^\\displaystyle/, ""), true);
+      else if (x["text/markdown"]) d.append(markdown(zusammen(x["text/markdown"])));
+      else if (x["text/html"] && putzen(zusammen(x["text/html"])).trim()) d.innerHTML = putzen(zusammen(x["text/html"]));
+      else if (x["text/plain"]) d.append(neu("pre", "", zusammen(x["text/plain"])));
+      else return null;
+    }
+    return d;
+  }
+  for (const z of nb.cells || nb.worksheets?.[0]?.cells || []) {
+    const text = zusammen(z.source ?? z.input), zelle = neu("section", "zelle");
+    if (z.cell_type === "markdown") zelle.append(markdown(text, z.attachments));
+    else if (z.cell_type === "code") {
+      if (text.trim()) zelle.append(await codeBlock(text));
+      for (const a of z.outputs || []) { const d = ausgabe(a); if (d) zelle.append(d); }
+    } else zelle.append(neu("pre", "", text));
+    if (zelle.childNodes.length) inhalt.append(zelle);
+  }
+}
+</script>
+<noscript><p>Für die Vorschau muss JavaScript eingeschaltet sein.</p></noscript>
+</body>
+</html>

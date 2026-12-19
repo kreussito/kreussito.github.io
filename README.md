@@ -4,7 +4,7 @@ Diese Anleitung liegt immer bei der Homepage. GitHub zeigt sie automatisch unter
 
 ## Das Wichtigste in drei Sätzen
 
-1. **Ordner = Inhalt.** Was du in einen Ordner hochlädst, erscheint auf der Homepage.
+1. **Ordner = Inhalt.** Was du in einen Ordner hochlädst, erscheint auf der Homepage, zum Ansehen und zum Herunterladen.
 2. **`aufbau.txt` = Namen und Reihenfolge.** Dort steht, wie die Bereiche heißen und wie sie sortiert sind.
 3. **Alles andere kannst du in Ruhe lassen.**
 
@@ -16,7 +16,9 @@ Diese Anleitung liegt immer bei der Homepage. GitHub zeigt sie automatisch unter
 | `aufbau.txt` | Namen und Reihenfolge | ja, für Umbenennen und neue Bereiche |
 | `bilder/hintergrund.jpg` | Hintergrundbild | ja, zum Austauschen |
 | `README.md` | diese Anleitung | ja, für Notizen |
-| `index.html` | die Technik der Seite | nein |
+| `index.html` | die Startseite | nein |
+| `ansehen.html` | zeigt eine Datei an, ohne sie herunterzuladen | nein |
+| `technik` | Hilfsprogramme für PDF, Formeln und Code | nein |
 | `schrift` | Schriftdateien | nein |
 
 ## Aktueller Aufbau
@@ -53,6 +55,23 @@ Alles geht im Browser auf github.com. Nach jeder Änderung auf **Commit changes*
 3. Datei auswählen und **Commit changes**.
 
 Angezeigt werden `.pdf`, `.py` und `.ipynb`. Der Dateiname wird zum Titel: Aus `Satz_von_Bayes.pdf` wird „Satz von Bayes“.
+
+### Was Besucher mit einer Datei machen können
+
+Neben jeder Datei stehen automatisch zwei Knöpfe. Du musst dafür nichts einstellen.
+
+| Knopf | Was passiert |
+|---|---|
+| **Ansehen** | Die Datei öffnet sich auf der Homepage. Oben stehen „Zurück“ und „Herunterladen“. |
+| **Herunterladen** | Die Datei wird direkt gespeichert. |
+
+So sieht die Vorschau aus:
+
+- **PDF:** alle Seiten untereinander
+- **Python (`.py`):** farbig markierter Code
+- **Notebook (`.ipynb`):** Texte, Formeln, Code und gespeicherte Ergebnisse
+
+Code wird nur angezeigt, nicht ausgeführt. In Notebooks erscheinen Ergebnisse und Plots nur, wenn sie vor dem Hochladen **ausgeführt und mitgespeichert** wurden.
 
 ### Datei löschen
 
@@ -100,6 +119,8 @@ Ein neues Bild **mit genau dem Namen** `hintergrund.jpg` in den Ordner `bilder` 
 | Problem | Lösung |
 |---|---|
 | Neue Datei fehlt | Ein paar Minuten warten, dann neu laden. Endung prüfen: `.pdf`, `.py` oder `.ipynb`? |
+| „Ansehen“ zeigt keine Plots | Notebook ausführen, speichern und neu hochladen. |
+| „Die Vorschau klappt bei dieser Datei nicht“ | Datei herunterladen und prüfen, ob sie sich dort öffnen lässt. Passwortgeschützte PDFs gehen nicht. |
 | Datei liegt im falschen Bereich | Dort löschen und im richtigen Ordner hochladen. |
 | Bereich heißt falsch oder fehlt | Zeile in `aufbau.txt` prüfen: `ordner = Name` |
 | „Die Liste lässt sich gerade nicht laden“ | GitHub erlaubt nur eine begrenzte Zahl von Abfragen pro Stunde. Später neu laden. |
@@ -116,6 +137,7 @@ Neues oben eintragen. So bleibt nachvollziehbar, was wann passiert ist.
 
 | Datum | Was |
 |---|---|
+| 19.12.2026 | Dateien lassen sich vor dem Herunterladen ansehen (PDF, Python, Notebook) |
 | 19.12.2026 | Unterordner „Psalms“ bei Torah ergänzt, nummerierte Ordner mit führender Null (01, 02 …) |
 | 19.12.2026 | „Philosophie & Sprache“ und alle Unterordner ergänzt, Anleitung geschrieben |
 | 19.12.2026 | Erster Entwurf mit Mathe, Torah und Evangelium |

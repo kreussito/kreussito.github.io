@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathe, Torah, Evangelium, Philosophie &amp; Sprache</title>
-<meta name="description" content="Dateien zu Mathe, Torah, Evangelium, Philosophie und Sprache zum Herunterladen">
+<meta name="description" content="Dateien zu Mathe, Torah, Evangelium, Philosophie und Sprache zum Ansehen und Herunterladen">
 <meta name="theme-color" content="#101f42">
 <style>
 @font-face{font-family:"Alegreya";src:url(schrift/alegreya.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -32,11 +32,13 @@ a:focus-visible{outline:3px solid var(--morgen);outline-offset:4px;border-radius
 .dateien a:focus-visible{outline-color:var(--tinte)}
 .dateien ul{list-style:none;padding:0}
 .dateien li+li{border-top:1px solid var(--linie)}
-.dateien li a{display:flex;align-items:center;gap:1rem;padding:.85rem 0;color:inherit;text-decoration:none}
-.dateien li span{flex:1;min-width:0}
+.dateien .datei{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem 1.25rem;padding:.7rem 0}
+.dateien .datei>div{flex:1 1 11rem;min-width:0}
+.dateien .datei a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+.dateien .datei a:hover{text-decoration-thickness:2px}
+.dateien .datei svg{width:1.2rem;height:1.2rem}
 .dateien b{display:block;font-size:1.2rem;line-height:1.3;overflow-wrap:anywhere}
 .dateien small{font-size:1rem;color:var(--dunst)}
-.dateien li a:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 .dateien svg{flex:none;width:1.5rem;height:1.5rem}
 .dateien p{padding:.85rem 0}
 .dateien summary{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;cursor:pointer;list-style:none;font-size:1.3rem;font-weight:700;line-height:1.3}
@@ -143,6 +145,7 @@ function dateienHolen() {
 }
 
 /* ---- 5. Anzeigen ---- */
+const ziel = () => { try { return decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch { return ""; } };
 const anzahl = k => k.dateien.length + k.ordner.reduce((s, o) => s + anzahl(o), 0);
 
 function inhalt(k) {
@@ -153,16 +156,24 @@ function inhalt(k) {
     const li = el("li"), d = el("details"), s = el("summary"), n = anzahl(o);
     s.innerHTML = symbol("M9 5l7 7-7 7");
     s.append(el("span", o.name), el("small", n === 0 ? "leer" : n === 1 ? "1 Datei" : n + " Dateien"));
+    /* Offenen Ordner in der Adresse merken, damit „Zurück“ wieder hier landet */
+    d.open = (ziel() + "/").startsWith(o.pfad.toLowerCase() + "/");
+    s.addEventListener("click", () => history.replaceState(null, "", "#" + (d.open ? o.pfad.split("/").slice(0, -1).join("/") : o.pfad)));
     d.append(s, inhalt(o)); li.append(d); ul.append(li);
   }
   for (const f of k.dateien.sort(nachName)) {
-    const li = el("li"), a = el("a"), text = el("span");
-    a.href = f.pfad.split("/").map(encodeURIComponent).join("/");
-    a.download = f.name;
-    a.setAttribute("aria-label", f.name + " herunterladen");
+    const li = el("li"), text = el("div");
+    li.className = "datei";
     text.append(el("b", huebsch(f.name.replace(/\.[^.]+$/, ""))), el("small", `${ARTEN[endung(f.name)]}, ${groesse(f.groesse)}`));
-    a.append(text); a.insertAdjacentHTML("beforeend", symbol("M12 4v11m-5-5 5 5 5-5M5 20h14"));
-    li.append(a); ul.append(li);
+    const knopf = (wort, bild, adresse) => {
+      const a = el("a"); a.href = adresse; a.innerHTML = symbol(bild); a.append(wort);
+      a.setAttribute("aria-label", `${f.name} ${wort.toLowerCase()}`); return a;
+    };
+    const sehen = knopf("Ansehen", "M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+                        "ansehen.html?datei=" + encodeURIComponent(f.pfad));
+    const laden = knopf("Herunterladen", "M12 4v11m-5-5 5 5 5-5M5 20h14", f.pfad.split("/").map(encodeURIComponent).join("/"));
+    laden.download = f.name;
+    li.append(text, sehen, laden); ul.append(li);
   }
   return ul.children.length ? ul : el("p", "Hier liegen noch keine Dateien.");
 }
@@ -183,9 +194,9 @@ async function fuellen(b, feld) {
 }
 
 function zeigen() {
-  const ziel = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const bereich = ziel().split("/")[0];
   for (const b of bereiche) {
-    const offen = b.schluessel === ziel;
+    const offen = b.schluessel === bereich;
     b.link.setAttribute("aria-expanded", offen);
     b.feld.hidden = !offen;
     if (offen) fuellen(b, b.feld);
