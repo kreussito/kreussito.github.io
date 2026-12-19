@@ -2,6 +2,7 @@
 #
 # Jede Zeile:   ordner = Name auf der Homepage
 # Unterordner:  bereich/unterordner = Name
+# Eigene Seite:  ordner = Name | adresse   (Erklärung in README.md)
 # Die Reihenfolge hier ist die Reihenfolge auf der Homepage.
 # Zeilen mit # am Anfang sind Notizen und werden ignoriert.
 
@@ -18,7 +19,7 @@ torah/03-wajikra = Wajikra (Levitikus)
 torah/04-bemidbar = Bemidbar (Numeri)
 torah/05-dewarim = Dewarim (Deuteronomium)
 torah/06-psalms = Psalms
-torah/07-semitische-sprachen = Semitische Sprachen
+torah/07-semitische-sprachen = Semitische Sprachen | semitische-sprachen
 torah/07-semitische-sprachen/01-zusammenschau = Zusammenschau
 torah/07-semitische-sprachen/02-bibelhebraeisch = Bibelhebräisch
 torah/07-semitische-sprachen/03-aramaeisch = Aramäisch

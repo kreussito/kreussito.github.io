@@ -18,8 +18,9 @@ Diese Anleitung liegt immer bei der Homepage. GitHub zeigt sie automatisch unter
 | `impressum.html` | Name und Anschrift | ja, nur den markierten Block |
 | `README.md` | diese Anleitung | ja, für Notizen |
 | `index.html` | die Startseite | nein |
+| `semitische-sprachen` | eigene Seite für „Semitische Sprachen“, **ohne Dateien** | nein |
 | `ansehen.html` | zeigt eine Datei an, ohne sie herunterzuladen | nein |
-| `technik` | Hilfsprogramme für PDF, Formeln und Code | nein |
+| `technik` | Aussehen, Technik und Hilfsprogramme für PDF, Formeln und Code | nein |
 | `schrift` | Schriftdateien | nein |
 
 ## Aktueller Aufbau
@@ -108,6 +109,19 @@ Unterordner in Unterordnern funktionieren genauso.
 3. **Commit changes**.
 4. Den Ordner `physik` wie oben anlegen, diesmal auf der obersten Ebene.
 
+### Eigene Seite für einen Ordner
+
+„Semitische Sprachen“ hat eine eigene Seite: <https://kreussito.github.io/semitische-sprachen/>
+
+**Wichtig:** Die Dateien gehören weiterhin in `torah/07-semitische-sprachen`. Der Ordner `semitische-sprachen` auf der obersten Ebene enthält nur die Seite selbst.
+
+So bekommt ein weiterer Ordner eine eigene Seite, hier am Beispiel Logik:
+
+1. `semitische-sprachen/index.html` öffnen und den ganzen Inhalt kopieren.
+2. Auf der obersten Ebene **Add file**, **Create new file**, Name `logik/index.html`, Inhalt einfügen.
+3. Darin `data-ordner="..."` auf `mathe/logik` ändern und den Link „Zurück zu Torah“ auf `./#mathe` und „Zurück zu Mathe“.
+4. In `aufbau.txt` hinter den Namen einen Strich und die Adresse setzen: `mathe/logik = Logik | logik`
+
 ### Umbenennen oder umsortieren
 
 In `aufbau.txt` den Text **rechts** vom `=` ändern oder die Zeilen verschieben. Links steht der echte Ordnername. Der bleibt, wie er ist.
@@ -150,6 +164,7 @@ Neues oben eintragen. So bleibt nachvollziehbar, was wann passiert ist.
 
 | Datum | Was |
 |---|---|
+| 19.12.2026 | „Semitische Sprachen“ hat eine eigene Seite |
 | 19.12.2026 | Unterordner „Semitische Sprachen“ bei Torah mit fünf eigenen Unterordnern ergänzt |
 | 19.12.2026 | Impressum-Seite und Link auf der Startseite ergänzt |
 | 19.12.2026 | Dateien lassen sich vor dem Herunterladen ansehen (PDF, Python, Notebook) |
