@@ -37,6 +37,12 @@ torah
    04-bemidbar
    05-dewarim
    06-psalms
+   07-semitische-sprachen
+      01-zusammenschau
+      02-bibelhebraeisch
+      03-aramaeisch
+      04-arabisch
+      05-altsyrisch
 evangelium
    01-matthaeus
    02-markus
@@ -144,6 +150,7 @@ Neues oben eintragen. So bleibt nachvollziehbar, was wann passiert ist.
 
 | Datum | Was |
 |---|---|
+| 19.12.2026 | Unterordner „Semitische Sprachen“ bei Torah mit fünf eigenen Unterordnern ergänzt |
 | 19.12.2026 | Impressum-Seite und Link auf der Startseite ergänzt |
 | 19.12.2026 | Dateien lassen sich vor dem Herunterladen ansehen (PDF, Python, Notebook) |
 | 19.12.2026 | Unterordner „Psalms“ bei Torah ergänzt, nummerierte Ordner mit führender Null (01, 02 …) |

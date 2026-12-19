@@ -18,6 +18,12 @@ torah/03-wajikra = Wajikra (Levitikus)
 torah/04-bemidbar = Bemidbar (Numeri)
 torah/05-dewarim = Dewarim (Deuteronomium)
 torah/06-psalms = Psalms
+torah/07-semitische-sprachen = Semitische Sprachen
+torah/07-semitische-sprachen/01-zusammenschau = Zusammenschau
+torah/07-semitische-sprachen/02-bibelhebraeisch = Bibelhebräisch
+torah/07-semitische-sprachen/03-aramaeisch = Aramäisch
+torah/07-semitische-sprachen/04-arabisch = Arabisch
+torah/07-semitische-sprachen/05-altsyrisch = Altsyrisch
 
 evangelium = Evangelium
 evangelium/01-matthaeus = Matthäus
