@@ -1,0 +1,119 @@
+# So funktioniert diese Homepage
+
+Diese Anleitung liegt immer bei der Homepage. GitHub zeigt sie automatisch unter der Dateiliste an.
+
+## Das Wichtigste in drei Sätzen
+
+1. **Ordner = Inhalt.** Was du in einen Ordner hochlädst, erscheint auf der Homepage.
+2. **`aufbau.txt` = Namen und Reihenfolge.** Dort steht, wie die Bereiche heißen und wie sie sortiert sind.
+3. **Alles andere kannst du in Ruhe lassen.**
+
+## Was liegt wo?
+
+| Datei oder Ordner | Wozu | Anfassen? |
+|---|---|---|
+| `mathe`, `torah`, `evangelium`, `philosophie-sprache` | deine Dateien | ja, jederzeit |
+| `aufbau.txt` | Namen und Reihenfolge | ja, für Umbenennen und neue Bereiche |
+| `bilder/hintergrund.jpg` | Hintergrundbild | ja, zum Austauschen |
+| `README.md` | diese Anleitung | ja, für Notizen |
+| `index.html` | die Technik der Seite | nein |
+| `schrift` | Schriftdateien | nein |
+
+## Aktueller Aufbau
+
+```
+mathe
+   logik
+   analysis
+   lineare-algebra
+   wahrscheinlichkeitstheorie
+torah
+   1-bereschit
+   2-schemot
+   3-wajikra
+   4-bemidbar
+   5-dewarim
+evangelium
+   1-matthaeus
+   2-markus
+   3-lukas
+   4-johannes
+philosophie-sprache
+```
+
+## Anleitungen
+
+Alles geht im Browser auf github.com. Nach jeder Änderung auf **Commit changes** klicken. Das heißt einfach „Speichern“. Nach ein paar Minuten ist die Änderung online.
+
+### Datei hochladen
+
+1. Den passenden Ordner öffnen, zum Beispiel `mathe`, dann `logik`.
+2. **Add file**, dann **Upload files**.
+3. Datei auswählen und **Commit changes**.
+
+Angezeigt werden `.pdf`, `.py` und `.ipynb`. Der Dateiname wird zum Titel: Aus `Satz_von_Bayes.pdf` wird „Satz von Bayes“.
+
+### Datei löschen
+
+1. Datei anklicken.
+2. Oben rechts auf die drei Punkte, dann **Delete file**.
+3. **Commit changes**.
+
+### Neuen Unterordner anlegen
+
+1. Den Bereich öffnen, zum Beispiel `mathe`.
+2. **Add file**, dann **Create new file**.
+3. Als Namen `geometrie/platzhalter.txt` eintippen. Der Schrägstrich erzeugt den Ordner.
+4. **Commit changes**.
+
+Fertig, der Ordner erscheint von selbst als „Geometrie“ am Ende der Liste. Für einen anderen Namen oder Platz eine Zeile in `aufbau.txt` ergänzen:
+
+```
+mathe/geometrie = Geometrie
+```
+
+Unterordner in Unterordnern funktionieren genauso.
+
+### Neuen Bereich auf der Startseite anlegen
+
+1. `aufbau.txt` öffnen und auf das Stift-Symbol klicken.
+2. Eine Zeile ergänzen, zum Beispiel `physik = Physik`.
+3. **Commit changes**.
+4. Den Ordner `physik` wie oben anlegen, diesmal auf der obersten Ebene.
+
+### Umbenennen oder umsortieren
+
+In `aufbau.txt` den Text **rechts** vom `=` ändern oder die Zeilen verschieben. Links steht der echte Ordnername. Der bleibt, wie er ist.
+
+### Bereich oder Unterordner entfernen
+
+- **Bereich ausblenden:** seine Zeilen in `aufbau.txt` löschen. Die Dateien bleiben auf GitHub öffentlich.
+- **Unterordner entfernen:** alle Dateien darin löschen und die Zeile in `aufbau.txt` löschen.
+
+### Hintergrundbild tauschen
+
+Ein neues Bild **mit genau dem Namen** `hintergrund.jpg` in den Ordner `bilder` hochladen. Am besten quer, etwa 2400 Pixel breit, unter 1 MB und oben dunkel, damit die weiße Schrift lesbar bleibt.
+
+## Etwas ist schiefgegangen
+
+| Problem | Lösung |
+|---|---|
+| Neue Datei fehlt | Ein paar Minuten warten, dann neu laden. Endung prüfen: `.pdf`, `.py` oder `.ipynb`? |
+| Datei liegt im falschen Bereich | Dort löschen und im richtigen Ordner hochladen. |
+| Bereich heißt falsch oder fehlt | Zeile in `aufbau.txt` prüfen: `ordner = Name` |
+| „Die Liste lässt sich gerade nicht laden“ | GitHub erlaubt nur eine begrenzte Zahl von Abfragen pro Stunde. Später neu laden. |
+| Ich möchte den alten Stand zurück | Datei öffnen, **History** anklicken, alte Version öffnen, Inhalt kopieren und wieder einfügen. |
+
+## Gut zu wissen
+
+- **Alles hier ist öffentlich,** auch diese Anleitung und ältere Versionen gelöschter Dateien. Nichts Privates hochladen.
+- Eine einzelne Datei darf beim Hochladen im Browser höchstens 25 MB groß sein.
+
+## Änderungen
+
+Neues oben eintragen. So bleibt nachvollziehbar, was wann passiert ist.
+
+| Datum | Was |
+|---|---|
+| 19.12.2026 | „Philosophie & Sprache“ und alle Unterordner ergänzt, Anleitung geschrieben |
+| 19.12.2026 | Erster Entwurf mit Mathe, Torah und Evangelium |

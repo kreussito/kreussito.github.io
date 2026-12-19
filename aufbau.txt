@@ -1,0 +1,27 @@
+# AUFBAU DER HOMEPAGE
+#
+# Jede Zeile:   ordner = Name auf der Homepage
+# Unterordner:  bereich/unterordner = Name
+# Die Reihenfolge hier ist die Reihenfolge auf der Homepage.
+# Zeilen mit # am Anfang sind Notizen und werden ignoriert.
+
+mathe = Mathe
+mathe/logik = Logik
+mathe/analysis = Analysis
+mathe/lineare-algebra = [lin.] Algebra
+mathe/wahrscheinlichkeitstheorie = Wahrscheinlichkeitstheorie
+
+torah = Torah
+torah/1-bereschit = Bereschit (Genesis)
+torah/2-schemot = Schemot (Exodus)
+torah/3-wajikra = Wajikra (Levitikus)
+torah/4-bemidbar = Bemidbar (Numeri)
+torah/5-dewarim = Dewarim (Deuteronomium)
+
+evangelium = Evangelium
+evangelium/1-matthaeus = Matthäus
+evangelium/2-markus = Markus
+evangelium/3-lukas = Lukas
+evangelium/4-johannes = Johannes
+
+philosophie-sprache = Philosophie & Sprache
