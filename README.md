@@ -15,6 +15,7 @@ Diese Anleitung liegt immer bei der Homepage. GitHub zeigt sie automatisch unter
 | `mathe`, `torah`, `evangelium`, `philosophie-sprache` | deine Dateien | ja, jederzeit |
 | `aufbau.txt` | Namen und Reihenfolge | ja, für Umbenennen und neue Bereiche |
 | `bilder/hintergrund.jpg` | Hintergrundbild | ja, zum Austauschen |
+| `impressum.html` | Name und Anschrift | ja, nur den markierten Block |
 | `README.md` | diese Anleitung | ja, für Notizen |
 | `index.html` | die Startseite | nein |
 | `ansehen.html` | zeigt eine Datei an, ohne sie herunterzuladen | nein |
@@ -110,6 +111,12 @@ In `aufbau.txt` den Text **rechts** vom `=` ändern oder die Zeilen verschieben.
 - **Bereich ausblenden:** seine Zeilen in `aufbau.txt` löschen. Die Dateien bleiben auf GitHub öffentlich.
 - **Unterordner entfernen:** alle Dateien darin löschen und die Zeile in `aufbau.txt` löschen.
 
+### Impressum ändern
+
+1. `impressum.html` öffnen und auf das Stift-Symbol klicken.
+2. Nur den Text zwischen `HIER STEHEN DEINE ANGABEN` und `ENDE DEINER ANGABEN` ändern. Die Zeichen `<br>`, `<p>` und `</p>` stehen lassen.
+3. **Commit changes**.
+
 ### Hintergrundbild tauschen
 
 Ein neues Bild **mit genau dem Namen** `hintergrund.jpg` in den Ordner `bilder` hochladen. Am besten quer, etwa 2400 Pixel breit, unter 1 MB und oben dunkel, damit die weiße Schrift lesbar bleibt.
@@ -137,6 +144,7 @@ Neues oben eintragen. So bleibt nachvollziehbar, was wann passiert ist.
 
 | Datum | Was |
 |---|---|
+| 19.12.2026 | Impressum-Seite und Link auf der Startseite ergänzt |
 | 19.12.2026 | Dateien lassen sich vor dem Herunterladen ansehen (PDF, Python, Notebook) |
 | 19.12.2026 | Unterordner „Psalms“ bei Torah ergänzt, nummerierte Ordner mit führender Null (01, 02 …) |
 | 19.12.2026 | „Philosophie & Sprache“ und alle Unterordner ergänzt, Anleitung geschrieben |
