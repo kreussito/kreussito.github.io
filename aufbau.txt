@@ -12,16 +12,17 @@ mathe/lineare-algebra = [lin.] Algebra
 mathe/wahrscheinlichkeitstheorie = Wahrscheinlichkeitstheorie
 
 torah = Torah
-torah/1-bereschit = Bereschit (Genesis)
-torah/2-schemot = Schemot (Exodus)
-torah/3-wajikra = Wajikra (Levitikus)
-torah/4-bemidbar = Bemidbar (Numeri)
-torah/5-dewarim = Dewarim (Deuteronomium)
+torah/01-bereschit = Bereschit (Genesis)
+torah/02-schemot = Schemot (Exodus)
+torah/03-wajikra = Wajikra (Levitikus)
+torah/04-bemidbar = Bemidbar (Numeri)
+torah/05-dewarim = Dewarim (Deuteronomium)
+torah/06-psalms = Psalms
 
 evangelium = Evangelium
-evangelium/1-matthaeus = Matthäus
-evangelium/2-markus = Markus
-evangelium/3-lukas = Lukas
-evangelium/4-johannes = Johannes
+evangelium/01-matthaeus = Matthäus
+evangelium/02-markus = Markus
+evangelium/03-lukas = Lukas
+evangelium/04-johannes = Johannes
 
 philosophie-sprache = Philosophie & Sprache

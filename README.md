@@ -28,16 +28,17 @@ mathe
    lineare-algebra
    wahrscheinlichkeitstheorie
 torah
-   1-bereschit
-   2-schemot
-   3-wajikra
-   4-bemidbar
-   5-dewarim
+   01-bereschit
+   02-schemot
+   03-wajikra
+   04-bemidbar
+   05-dewarim
+   06-psalms
 evangelium
-   1-matthaeus
-   2-markus
-   3-lukas
-   4-johannes
+   01-matthaeus
+   02-markus
+   03-lukas
+   04-johannes
 philosophie-sprache
 ```
 
@@ -115,5 +116,6 @@ Neues oben eintragen. So bleibt nachvollziehbar, was wann passiert ist.
 
 | Datum | Was |
 |---|---|
+| 19.12.2026 | Unterordner „Psalms“ bei Torah ergänzt, nummerierte Ordner mit führender Null (01, 02 …) |
 | 19.12.2026 | „Philosophie & Sprache“ und alle Unterordner ergänzt, Anleitung geschrieben |
 | 19.12.2026 | Erster Entwurf mit Mathe, Torah und Evangelium |
